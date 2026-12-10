@@ -1,0 +1,14 @@
+{
+  "models": [
+    {"id": "qwen2.5-1.5b-instruct", "name": "Qwen2.5 1.5B Instruct", "family": "Qwen", "params_b": 1.5, "license": "Apache-2.0", "gated": false, "hf": "Qwen/Qwen2.5-1.5B-Instruct", "tags": ["chat", "small"], "note": "Runs on almost any laptop or single-board computer."},
+    {"id": "phi-3.5-mini-instruct", "name": "Phi-3.5 mini Instruct", "family": "Phi", "params_b": 3.8, "license": "MIT", "gated": false, "hf": "microsoft/Phi-3.5-mini-instruct", "tags": ["chat", "small", "reasoning"], "note": "Small model with a permissive license."},
+    {"id": "qwen2.5-7b-instruct", "name": "Qwen2.5 7B Instruct", "family": "Qwen", "params_b": 7.6, "license": "Apache-2.0", "gated": false, "hf": "Qwen/Qwen2.5-7B-Instruct", "tags": ["chat"], "note": "Good all-rounder for 8 GB GPUs at 4-bit."},
+    {"id": "qwen2.5-coder-7b-instruct", "name": "Qwen2.5 Coder 7B Instruct", "family": "Qwen", "params_b": 7.6, "license": "Apache-2.0", "gated": false, "hf": "Qwen/Qwen2.5-Coder-7B-Instruct", "tags": ["code"], "note": "Code-focused variant."},
+    {"id": "deepseek-r1-distill-qwen-7b", "name": "DeepSeek-R1 Distill Qwen 7B", "family": "DeepSeek", "params_b": 7.6, "license": "MIT", "gated": false, "hf": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B", "tags": ["reasoning"], "note": "Distilled reasoning model, writes out its thinking."},
+    {"id": "mistral-7b-instruct-v0.3", "name": "Mistral 7B Instruct v0.3", "family": "Mistral", "params_b": 7.25, "license": "Apache-2.0", "gated": false, "hf": "mistralai/Mistral-7B-Instruct-v0.3", "tags": ["chat"], "note": "European model, supports tool calling."},
+    {"id": "llama-3.1-8b-instruct", "name": "Llama 3.1 8B Instruct", "family": "Llama", "params_b": 8.0, "license": "Llama 3.1 Community License", "gated": true, "hf": "meta-llama/Llama-3.1-8B-Instruct", "tags": ["chat"], "note": "Needs an accepted license and HF_TOKEN. Read the redistribution terms."},
+    {"id": "gemma-2-9b-it", "name": "Gemma 2 9B it", "family": "Gemma", "params_b": 9.2, "license": "Gemma Terms of Use", "gated": true, "hf": "google/gemma-2-9b-it", "tags": ["chat"], "note": "Needs an accepted license and HF_TOKEN."},
+    {"id": "qwen2.5-14b-instruct", "name": "Qwen2.5 14B Instruct", "family": "Qwen", "params_b": 14.7, "license": "Apache-2.0", "gated": false, "hf": "Qwen/Qwen2.5-14B-Instruct", "tags": ["chat"], "note": "Fits 12 to 16 GB GPUs at 4-bit."},
+    {"id": "qwen2.5-32b-instruct", "name": "Qwen2.5 32B Instruct", "family": "Qwen", "params_b": 32.5, "license": "Apache-2.0", "gated": false, "hf": "Qwen/Qwen2.5-32B-Instruct", "tags": ["chat", "reasoning"], "note": "Needs about 24 GB at 4-bit."}
+  ]
+}
