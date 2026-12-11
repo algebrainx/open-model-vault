@@ -135,6 +135,14 @@ class CliT(Base):
         self.assertEqual(main(["list", "--tag", "code"]), 0)
         self.assertEqual(main(["fit", "--memory", "8"]), 0)
 
+    def test_search(self):
+        data = catalog.load()
+        ids = [m["id"] for m in catalog.search(data, "CODE")]
+        self.assertTrue(ids and all("code" in " ".join(catalog.find(data, i)["tags"] + [i, catalog.find(data, i)["name"], catalog.find(data, i)["note"], catalog.find(data, i)["family"]]).lower() for i in ids))
+        self.assertEqual(catalog.search(data, "no-such-model-xyz"), [])
+        self.assertEqual(main(["search", "code"]), 0)
+        self.assertEqual(main(["search", "no-such-model-xyz"]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

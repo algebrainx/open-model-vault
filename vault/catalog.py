@@ -53,6 +53,17 @@ def find(data, mid):
     raise KeyError(mid)
 
 
+def search(data, query):
+    """Models whose id, name, family, license, tags or note contain every word of query."""
+    words = query.lower().split()
+    out = []
+    for m in data["models"]:
+        hay = " ".join([m["id"], m["name"], m["family"], m["license"], m["note"]] + list(m["tags"])).lower()
+        if all(w in hay for w in words):
+            out.append(m)
+    return sorted(out, key=lambda m: (m["params_b"], m["name"].lower()))
+
+
 def render(data):
     ms = sorted(data["models"], key=lambda m: (m["params_b"], m["name"].lower()))
     out = ["# Model catalog\n",

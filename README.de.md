@@ -20,6 +20,7 @@ Das Backup liegt auf **deiner** Platte: externe Festplatte oder NAS. Nur Standar
 ```bash
 git clone https://github.com/algebrainx/open-model-vault && cd open-model-vault
 python -m vault list
+python -m vault search apache                 # Modelle per Stichwort finden
 python -m vault fit --memory 8                  # was passt in 8 GB (4 Bit)
 python -m vault pull qwen2.5-7b-instruct        # zeigt Dateien und Gesamtgröße, lädt noch NICHTS
 python -m vault pull qwen2.5-7b-instruct --yes --out /mnt/backup/models

@@ -23,6 +23,7 @@ Your backup lives on **your** disk: an external drive or a NAS. Stdlib only, no 
 git clone https://github.com/algebrainx/open-model-vault && cd open-model-vault
 python -m vault list                       # all catalog models
 python -m vault list --tag code --max-params 8
+python -m vault search apache              # find models by word (id, name, license, tag, note)
 python -m vault fit --memory 8             # what fits into 8 GB of VRAM/RAM (4-bit)
 python -m vault pull qwen2.5-7b-instruct   # shows files and total size, downloads NOTHING yet
 python -m vault pull qwen2.5-7b-instruct --yes --out /mnt/backup/models

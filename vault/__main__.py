@@ -19,6 +19,9 @@ def main(argv=None):
     l.add_argument("--tag")
     l.add_argument("--max-params", type=float)
 
+    q = sub.add_parser("search", help="search the catalog by id, name, family, license, tag or note")
+    q.add_argument("query", nargs="+", help="words; all must match")
+
     f = sub.add_parser("fit", help="which models fit into your memory")
     f.add_argument("--memory", type=float, required=True, help="VRAM or free RAM in GB")
     f.add_argument("--quant", default="q4_k_m", choices=list(catalog.QUANTS))
@@ -49,6 +52,13 @@ def main(argv=None):
                 continue
             print("%-22s %6gB  %-12s ~%.1f GB (Q4)  %s" % (m["id"], m["params_b"], m["license"], catalog.size_gb(m["params_b"], "q4_k_m"), ",".join(m["tags"])))
         return 0
+
+    if a.cmd == "search":
+        hits = catalog.search(catalog.load(), " ".join(a.query))
+        print("%d match(es):" % len(hits))
+        for m in hits:
+            print("%-22s %6gB  %-12s %s" % (m["id"], m["params_b"], m["license"], m["hf"]))
+        return 0 if hits else 1
 
     if a.cmd == "fit":
         ok = [m for m in catalog.load()["models"] if catalog.fits(m["params_b"], a.quant, a.memory)]
